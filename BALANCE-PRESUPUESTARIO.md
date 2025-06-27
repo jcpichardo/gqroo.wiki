@@ -17,6 +17,8 @@ FROM TNACUMULADOPRESUPUESTOBASACONTABILIDAD
 
 
 # -- BALANCE PRESUPUESTARIO REAL 2024
+
+````sql
 SELECT 
     'INGRESOS TOTALES' as Concepto,
     SUM(AcumuladoPresupuestoBasaContabilidadAprobadoImporte) as Aprobado,
@@ -47,3 +49,4 @@ SELECT
      WHERE LEFT(AcumuladoPresupuestoBasaContabilidadPartidad, 1) IN ('1','2','3','4','5','6','7','9')) as Aprobado,
     NULL as Devengado,
     NULL as Ejercido
+````
