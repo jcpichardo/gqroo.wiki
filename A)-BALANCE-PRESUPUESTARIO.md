@@ -56,7 +56,7 @@ SELECT
 ````
 ![image](https://github.com/user-attachments/assets/ecad301a-8957-44f4-b411-d8d145821d51)
 
-(Ingresos Totales - Egresos Totales) /Ingresos Totales × 100
-(8245717262,00 - 43228082782,00) / 8245717262,00 x 100
--424.249
+(Ingresos Totales - Egresos Totales) /Ingresos Totales × 100 <br>
+(8245717262,00 - 43228082782,00) / 8245717262,00 x 100 <br>
+**-424.249** <br>
 
