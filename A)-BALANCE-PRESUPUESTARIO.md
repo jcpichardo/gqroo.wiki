@@ -3,22 +3,22 @@
 (Ingresos Totales - Egresos Totales) /Ingresos Totales × 100
 
 Tablas Principales:
-•	TNPresupEjercidoCtasIngEgr (la más completa)
+•	TNPresupEjercidoCtasIngEgr (la más completa en cuanto a estructura, pero todos los montos estan en 0.00)
 •	TNACUMULADOPRESUPUESTOBASACONTABILIDAD
 Campos Clave:
 Ingresos Totales
 Egresos Totales
 
-## OPCION 1
+# OPCION 1
 
-# Clasificación de partidas
+## Buscar clasificación de partidas
 ```sql
 SELECT DISTINCT AcumuladoPresupuestoBasaContabilidadPartidad, AcumuladoPresupuestoBasaContabilidadPartidaDescripcion 
 FROM TNACUMULADOPRESUPUESTOBASACONTABILIDAD
 ```
 
 
-# BALANCE PRESUPUESTARIO REAL AÑO INCIERTO 
+## BALANCE PRESUPUESTARIO REAL AÑO INCIERTO 
 
 En esta columna deberia venir el año pero esta NULL **CveEjeMT**
 
@@ -54,4 +54,9 @@ SELECT
     NULL as Devengado,
     NULL as Ejercido
 ````
+![image](https://github.com/user-attachments/assets/ecad301a-8957-44f4-b411-d8d145821d51)
+
+(Ingresos Totales - Egresos Totales) /Ingresos Totales × 100
+(8245717262,00 - 43228082782,00) / 8245717262,00 x 100
+-424.249
 
