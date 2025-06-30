@@ -9,6 +9,8 @@ Campos Clave:
 Ingresos Totales
 Egresos Totales
 
+## OPCION 1
+
 # Clasificación de partidas
 ```sql
 SELECT DISTINCT AcumuladoPresupuestoBasaContabilidadPartidad, AcumuladoPresupuestoBasaContabilidadPartidaDescripcion 
@@ -16,7 +18,9 @@ FROM TNACUMULADOPRESUPUESTOBASACONTABILIDAD
 ```
 
 
-# BALANCE PRESUPUESTARIO REAL 2024
+# BALANCE PRESUPUESTARIO REAL AÑO INCIERTO 
+
+En esta columna deberia venir el año pero esta NULL **CveEjeMT**
 
 ````sql
 SELECT 
@@ -50,3 +54,4 @@ SELECT
     NULL as Devengado,
     NULL as Ejercido
 ````
+
