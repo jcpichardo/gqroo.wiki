@@ -3,13 +3,17 @@
 (Ingresos Totales - Egresos Totales) /Ingresos Totales × 100
 
 Tablas Principales:
-•	TNPresupEjercidoCtasIngEgr (la más completa en cuanto a estructura, pero todos los montos estan en 0.00)
-•	TNACUMULADOPRESUPUESTOBASACONTABILIDAD
-Campos Clave:
-Ingresos Totales
-Egresos Totales
+* **TNPresupEjercidoCtasIngEgr** (la más completa en cuanto a estructura, pero todos los montos estan en 0.00)
+* **TNACUMULADOPRESUPUESTOBASACONTABILIDAD**
 
-# OPCION 1
+Otras Opciones 
+
+
+Campos Clave:
+* **Ingresos Totales**
+* **Egresos Totales**
+
+# OPCIÓN 1
 
 ## Buscar clasificación de partidas
 ```sql
@@ -59,4 +63,6 @@ SELECT
 (Ingresos Totales - Egresos Totales) /Ingresos Totales × 100 <br>
 (8245717262,00 - 43228082782,00) / 8245717262,00 x 100 <br>
 **-424.249** <br>
+
+# OPCION 2
 
