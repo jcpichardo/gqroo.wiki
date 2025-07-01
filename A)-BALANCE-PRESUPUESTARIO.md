@@ -66,3 +66,27 @@ SELECT
 
 # OPCION 2
 
+EGRESOS TOTALES 2024
+
+````sql
+-- EGRESOS TOTALES 2024
+SELECT 
+    SUM(AcummuladoPresupuestoRamoAutorizado) as EgresosTotales2024
+FROM TNACUMULADOPRESUPUESTORAMO
+WHERE CveEjeMT = '2024'
+````
+EGRESOS 2024 con detalle
+````sql
+-- EGRESOS 2024 con detalle
+SELECT 
+    AcummuladoPresupuestoRamoDesc as ConceptoEgreso,
+    SUM(AcummuladoPresupuestoRamoAutorizado) as MontoAutorizado,
+    SUM(AcummuladoPresupuestoRamoDevengado) as MontoDevengado,
+    SUM(AcummuladoPresupuestoRamoPagado) as MontoPagado
+FROM TNACUMULADOPRESUPUESTORAMO
+WHERE CveEjeMT = '2024'
+GROUP BY AcummuladoPresupuestoRamoDesc
+ORDER BY MontoAutorizado DESC
+````
+
+
