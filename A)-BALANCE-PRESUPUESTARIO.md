@@ -155,3 +155,6 @@ SELECT
 FROM TNACUMULADOPRESUPUESTORAMO
 WHERE CveEjeMT = '2024'
 ````
+![image](https://github.com/user-attachments/assets/23a63d0e-fbde-4d75-8b5b-a084a371a756)
+
+
