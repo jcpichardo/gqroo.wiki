@@ -64,29 +64,49 @@ SELECT
 (8245717262,00 - 43228082782,00) / 8245717262,00 x 100 <br>
 **-424.249** <br>
 
-# OPCION 2
+# OPCIÓN 2
 
-EGRESOS TOTALES 2024
+### Ver si hay patrones que indiquen INGRESOS vs EGRESOS
 
 ````sql
--- EGRESOS TOTALES 2024
+-- Ver si hay patrones que indiquen INGRESOS vs EGRESOS
 SELECT 
-    SUM(AcummuladoPresupuestoRamoAutorizado) as EgresosTotales2024
+    AcummuladoPresupuestoRamoDesc,
+    AcummuladoPresupuestoRamoProyecto,
+    AcummuladoPresupuestoRamoAutorizado
 FROM TNACUMULADOPRESUPUESTORAMO
 WHERE CveEjeMT = '2024'
-````
-EGRESOS 2024 con detalle
-````sql
--- EGRESOS 2024 con detalle
-SELECT 
-    AcummuladoPresupuestoRamoDesc as ConceptoEgreso,
-    SUM(AcummuladoPresupuestoRamoAutorizado) as MontoAutorizado,
-    SUM(AcummuladoPresupuestoRamoDevengado) as MontoDevengado,
-    SUM(AcummuladoPresupuestoRamoPagado) as MontoPagado
+  AND (AcummuladoPresupuestoRamoDesc LIKE '%Recaudación%'
+    OR AcummuladoPresupuestoRamoDesc LIKE '%Tributaria%'
+    OR AcummuladoPresupuestoRamoDesc LIKE '%Participacion%'
+    OR AcummuladoPresupuestoRamoDesc LIKE '%Aportacion%')
+ORDER BY AcummuladoPresupuestoRamoAutorizado DESC
+
+-- Ver si el código de proyecto indica algo
+SELECT DISTINCT 
+    LEFT(AcummuladoPresupuestoRamoProyecto, 1) as PrimerDigito,
+    COUNT(*) as Conceptos,
+    SUM(AcummuladoPresupuestoRamoAutorizado) as Monto,
+    -- Algunos ejemplos de conceptos
+    STRING_AGG(AcummuladoPresupuestoRamoDesc, '; ') as EjemplosConceptos
 FROM TNACUMULADOPRESUPUESTORAMO
 WHERE CveEjeMT = '2024'
-GROUP BY AcummuladoPresupuestoRamoDesc
-ORDER BY MontoAutorizado DESC
+GROUP BY LEFT(AcummuladoPresupuestoRamoProyecto, 1)
 ````
 
+### 🔍 ANÁLISIS DE LOS CÓDIGOS DE PROYECTO:
+PROYECTO "28" - Parece ser INGRESOS (Participaciones Federales):
 
+* "Participaciones a los Municipios del Estado" - $4,494M
+* "Administración Tributaria" - $229M
+* "Recaudación en Bebidas Alcohólicas" - $6M
+* Total Proyecto 28: ¿Ingresos que el estado RECIBE de federación?
+
+PROYECTO "33" - Parece ser INGRESOS (Ramo 33):
+
+* "Aportaciones a los Municipios del Estado" - $3,192M
+* ¿Aportaciones federales que el estado RECIBE?
+
+OTROS PROYECTOS (01, 02, etc.) - EGRESOS:
+
+Todos los programas de gasto gubernamental
