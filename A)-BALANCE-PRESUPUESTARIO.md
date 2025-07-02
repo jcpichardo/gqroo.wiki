@@ -110,3 +110,48 @@ PROYECTO "33" - Parece ser INGRESOS (Ramo 33):
 OTROS PROYECTOS (01, 02, etc.) - EGRESOS:
 
 Todos los programas de gasto gubernamental
+
+````sql
+-- Posible clasificación INGRESOS vs EGRESOS
+SELECT 
+    CASE 
+        WHEN AcummuladoPresupuestoRamoProyecto IN ('28', '33') THEN 'INGRESOS'
+        ELSE 'EGRESOS'
+    END as TipoMovimiento,
+    COUNT(*) as Conceptos,
+    SUM(AcummuladoPresupuestoRamoAutorizado) as MontoTotal
+FROM TNACUMULADOPRESUPUESTORAMO
+WHERE CveEjeMT = '2024'
+GROUP BY CASE 
+    WHEN AcummuladoPresupuestoRamoProyecto IN ('28', '33') THEN 'INGRESOS'
+    ELSE 'EGRESOS'
+END
+````
+### ✅CONSULTA DEFINITIVA PARA BALANCE PRESUPUESTARIO 2024:
+
+````sql
+-- BALANCE PRESUPUESTARIO 2024 COMPLETO
+SELECT 
+    SUM(CASE WHEN AcummuladoPresupuestoRamoProyecto IN ('28', '33') 
+             THEN AcummuladoPresupuestoRamoAutorizado ELSE 0 END) as IngresosTotales2024,
+    
+    SUM(CASE WHEN AcummuladoPresupuestoRamoProyecto NOT IN ('28', '33') 
+             THEN AcummuladoPresupuestoRamoAutorizado ELSE 0 END) as EgresosTotales2024,
+    
+    SUM(CASE WHEN AcummuladoPresupuestoRamoProyecto IN ('28', '33') 
+             THEN AcummuladoPresupuestoRamoAutorizado ELSE 0 END) -
+    SUM(CASE WHEN AcummuladoPresupuestoRamoProyecto NOT IN ('28', '33') 
+             THEN AcummuladoPresupuestoRamoAutorizado ELSE 0 END) as BalancePresupuestario2024,
+    
+    CASE 
+        WHEN (SUM(CASE WHEN AcummuladoPresupuestoRamoProyecto IN ('28', '33') 
+                       THEN AcummuladoPresupuestoRamoAutorizado ELSE 0 END) -
+              SUM(CASE WHEN AcummuladoPresupuestoRamoProyecto NOT IN ('28', '33') 
+                       THEN AcummuladoPresupuestoRamoAutorizado ELSE 0 END)) > 0 
+        THEN 'SUPERÁVIT'
+        ELSE 'DÉFICIT'
+    END as TipoBalance
+
+FROM TNACUMULADOPRESUPUESTORAMO
+WHERE CveEjeMT = '2024'
+````
